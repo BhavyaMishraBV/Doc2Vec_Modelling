@@ -1,4 +1,4 @@
-# 03 — Heart Disease Comorbidity Scoring (Doc2Vec)
+## Heart Disease Comorbidity Scoring (Doc2Vec)
 
 *Final course project, Neural Networks, [semester year]. Stage 3 of 3 in the
 [Doc2Vec & SNOMED CT honors journey](../README.md).*
