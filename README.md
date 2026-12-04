@@ -1,4 +1,4 @@
-## Doc2Vec Modelling: From SNOMED CT Navigation to Disease Similarity
+# Doc2Vec Modelling: From SNOMED CT Navigation to Disease Similarity
 
 Three projects built over three semesters at Manhattan University, each one
 starting from a question the previous one raised.
