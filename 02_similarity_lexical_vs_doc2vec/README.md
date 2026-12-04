@@ -11,7 +11,7 @@ compared them:
 2. **Doc2Vec method** — a model trained on medical terminology that scores how
    close two concepts are in meaning.
 
-## What's in `src/`
+### What's in here..
 
 | File | What it does |
 |---|---|
@@ -66,9 +66,9 @@ Paths are configured through environment variables (all optional):
 | `NCBI_EMAIL`, `NCBI_API_KEY` | none | contact email and optional key for PubMed |
 
 ```
-python src/02_train_doc2vec.py         # build the model
-python src/05_doc2vec_similarity.py    # enter two concept IDs
-python src/01_lexical_similarity.py    # enter one concept ID
+python 02_train_doc2vec.py         # build the model
+python 05_doc2vec_similarity.py    # enter two concept IDs
+python 01_lexical_similarity.py    # enter one concept ID
 ```
 
 For the optional PubMed step: run `03`, combine the output files into one
