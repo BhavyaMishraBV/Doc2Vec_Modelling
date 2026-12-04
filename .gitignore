@@ -1,0 +1,17 @@
+# Licensed / third-party data
+data/
+AbstractsX/
+
+# Trained models (built from licensed SNOMED CT text)
+models/
+*.model*
+
+# Build output and caches
+out/
+*.class
+__pycache__/
+*.pyc
+
+# Local environment
+.env
+.venv/
