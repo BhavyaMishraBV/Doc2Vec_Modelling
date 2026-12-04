@@ -46,9 +46,9 @@ heart-disease abstracts file is built the same way as in Stage 2.
 ## Run
 
 ```
-python src/01_train_with_hierarchy_docs.py
-python src/02_finetune_on_heart_abstracts.py
-python src/03_score_heart_disease_pairs.py    # enter two concept IDs
+python 01_train_with_hierarchy_docs.py
+python 02_finetune_on_heart_abstracts.py
+python 03_score_heart_disease_pairs.py    # enter two concept IDs
 ```
 
 Environment variables: `SNOMED_DIR`, `D2V_BASE_MODEL`, `D2V_MODEL`,
