@@ -1,20 +1,30 @@
 ## Heart Disease Comorbidity Scoring (Doc2Vec)
 
-*Final course project, Neural Networks, [semester year]. Stage 3 of 3 in the
-[Doc2Vec & SNOMED CT honors journey](../README.md).*
+*Neural Networks and Learning Systems, Fall 2023. Stage 3 of 3 in the
+[Doc2Vec & SNOMED CT journey](../README.md). With thanks to Dr. Igor Aizenberg
+for his mentoring.*
 
 **Question:** if a patient already has one heart disease, how likely are they to
 develop another? This project answers it with a similarity percentage between
 0 and 100 for any pair of heart-disease concepts.
 
-[Include only if the scripts are reconstructions: *The scripts in `src/` are
-representative reconstructions of the original course code, which no longer
-exists in this form.*]
+*The scripts here are consolidated, representative versions of the original
+course code.*
 
 ## How it works
-Start from Stage 2. Load the Doc2Vec model trained on SNOMED CT descriptions.
-Fine-tune on heart disease (01). Continue training on filtered SNOMED descriptions of the parent–child heart diseases, then on heart-disease PubMed abstracts. A commented outline in the script shows the hierarchy-tagged step, where each concept is trained together with its parents and children.
-Score pairs (02). For two concept IDs, infer a vector for each and print three similarity scores on a 0–100 scale: spatial cosine, rescaled cosine, and Pearson. Spatial cosine gave the best results on the benchmark.
+
+1. **Start from Stage 2.** Load the Doc2Vec model trained on SNOMED CT
+   descriptions. Doc2Vec is a shallow neural network that learns a vector for
+   each piece of text.
+2. **Fine-tune on heart disease** (`01_finetune_heart_model.py`). Continue
+   training on filtered SNOMED descriptions of the parent–child heart diseases,
+   then on heart-disease PubMed abstracts. A commented outline in the script
+   shows the hierarchy-tagged step, where each concept is trained together with
+   its parents and children under one tag.
+3. **Score pairs** (`02_score_heart_disease_pairs.py`). For two concept IDs,
+   infer a vector for each and print three similarity scores on a 0–100 scale:
+   spatial cosine similarity, rescaled cosine similarity, and Pearson
+   correlation.
 
 ## Validation (outline only)
 
@@ -23,7 +33,7 @@ relationships among 100 heart diseases (4,950 unique pairs):
 
 ```
 Load ground-truth parent-child pairs
-Load predicted pairs with their cosine and Pearson scores
+Load predicted pairs with their similarity scores
 For each predicted pair:
     score < 66%           -> discard
     66% to 75%            -> "Similar"
@@ -34,27 +44,31 @@ For each retained pair:
 Precision = true positives / (true positives + false positives)
 ```
 
-On this benchmark the cosine score reached **81% precision**: of the pairs it
-rated at 66% or above, 81% were true parent–child relationships. The comparison
-code is not included in this repository.
+[Confirm which score the 66% / 75% cutoffs were applied to.] Spatial cosine
+gave the best results, reaching **81% precision**: of the pairs it flagged,
+81% were true parent–child relationships. The comparison code is not included
+in this repository.
 
 ## Data (not included)
 
-SNOMED CT is licensed; place the RF2 Snapshot files in `data/`. The
-heart-disease abstracts file is built the same way as in Stage 2.
+SNOMED CT is licensed; place the RF2 Snapshot files in `data/`. The filtered
+descriptions and the heart-disease abstracts are built the same way as in
+Stage 2.
 
 ## Run
 
+From the repository root:
+
 ```
-python 01_train_with_hierarchy_docs.py
-python 02_finetune_on_heart_abstracts.py
-python 03_score_heart_disease_pairs.py    # enter two concept IDs
+python 03_heart_comorbidity_nn/01_finetune_heart_model.py
+python 03_heart_comorbidity_nn/02_score_heart_disease_pairs.py   # enter two concept IDs
 ```
 
-Environment variables: `SNOMED_DIR`, `D2V_BASE_MODEL`, `D2V_MODEL`,
-`HEART_ABSTRACTS` (defaults are in each script).
+Optional environment variables: `SNOMED_DIR`, `D2V_BASE_MODEL`, `D2V_MODEL`,
+`FILTERED_DESCRIPTIONS`, `HEART_ABSTRACTS`. Defaults are listed at the top of
+each script.
 
 ## Notes
 
-This was an exploratory course project; the results are encouraging but would
+This was an exploratory course project. The results are encouraging but would
 need validation in a professional setting.
