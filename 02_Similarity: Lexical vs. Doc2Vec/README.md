@@ -1,4 +1,4 @@
-# 02 — Similarity: Lexical vs. Doc2Vec (Python)
+## Similarity: Lexical vs. Doc2Vec (Python)
 
 *Honors project, for Python COurse, Sprig 2023. Stage 2 of 3 in the
 [Doc2Vec Modelling](../README.md).*
