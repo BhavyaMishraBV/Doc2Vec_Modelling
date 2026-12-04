@@ -20,8 +20,8 @@ doc=[]
 i=0
 while line:
     try:
-        lines= line.split(".")
-        tag = [i]
+        lines = gensim.utils.simple_preprocess(line)  # split into word tokens
+        tag = [f"abstract_{i}"]  # unique string tag, so it cannot clash with the first model's tags
         #print (i," ####",line)
         doc.append(gensim.models.doc2vec.TaggedDocument(lines, tag))
         i+=1
@@ -40,5 +40,3 @@ disc.close()
 
 model.save(MODEL_PATH)
 print("finish")
-
-  
