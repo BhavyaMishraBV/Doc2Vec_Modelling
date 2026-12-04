@@ -1,4 +1,4 @@
-## Heart Disease Comorbidity Scoring (Doc2Vec)
+# 03 — Heart Disease Comorbidity Scoring (Doc2Vec)
 
 *Neural Networks and Learning Systems, Fall 2023. Stage 3 of 3 in the
 [Doc2Vec & SNOMED CT journey](../README.md). With thanks to Dr. Igor Aizenberg
@@ -22,32 +22,37 @@ course code.*
    shows the hierarchy-tagged step, where each concept is trained together with
    its parents and children under one tag.
 3. **Score pairs** (`02_score_heart_disease_pairs.py`). For two concept IDs,
-   infer a vector for each and print three similarity scores on a 0–100 scale:
-   spatial cosine similarity, rescaled cosine similarity, and Pearson
-   correlation.
+   infer a vector for each and print three raw similarity scores: spatial
+   cosine similarity, rescaled cosine similarity, and Pearson correlation.
 
 ## Validation (outline only)
 
 Scores were checked against a hand-built ground truth of parent–child
-relationships among 100 heart diseases (4,950 unique pairs):
+relationships among 100 heart diseases (4,950 unique pairs).
+
+Raw scores from the three measures sit on different ranges (the halved spatial
+cosine runs from −0.5 to 0.5), so before the cutoffs were applied each measure
+was normalized across all scored pairs: the scores were modeled as a normal
+distribution centered on the median, spanning the lowest to the highest
+predicted value, and mapped to 0–1 with the normal CDF (shown here as 0–100).
+The 66% and 75% thresholds apply to these normalized scores.
 
 ```
 Load ground-truth parent-child pairs
-Load predicted pairs with their similarity scores
+Load predicted pairs with their normalized similarity scores
 For each predicted pair:
-    score < 66%           -> discard
-    66% to 75%            -> "Similar"
-    score > 75%           -> "Strong similarity"
+    normalized score < 66%    -> discard
+    66% to 75%                -> "Similar"
+    normalized score > 75%    -> "Strong similarity"
 For each retained pair:
-    in ground truth       -> true positive
-    otherwise             -> false positive
+    in ground truth           -> true positive
+    otherwise                 -> false positive
 Precision = true positives / (true positives + false positives)
 ```
 
-[Confirm which score the 66% / 75% cutoffs were applied to.] Spatial cosine
-gave the best results, reaching **81% precision**: of the pairs it flagged,
-81% were true parent–child relationships. The comparison code is not included
-in this repository.
+Spatial cosine gave the best results, reaching **81% precision**: of the pairs
+it flagged, 81% were true parent–child relationships. The comparison code is
+not included in this repository.
 
 ## Data (not included)
 
