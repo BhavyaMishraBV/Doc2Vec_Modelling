@@ -117,6 +117,20 @@ main()
 ##        Store predicted pairs separately
 ##
 ##
+##    STEP 2B: NORMALIZE SCORES TO A COMMON 0-1 SCALE
+##
+##        The raw scores printed above live on different ranges (the halved
+##        spatial cosine runs from -0.5 to 0.5), so before comparing measures
+##        each one is normalized across all scored pairs:
+##
+##            Find the lowest and highest predicted score for the measure
+##            Model the scores as a normal distribution centered on the
+##                median, spanning that lowest-to-highest range
+##            Replace each score with its normal CDF value (0 to 1)
+##
+##        The 66% / 75% cutoffs below apply to these normalized scores.
+##
+##
 ##    STEP 3: THRESHOLD CLASSIFICATION
 ##
 ##        FOR each predicted disease pair:
@@ -187,7 +201,3 @@ main()
 ##        Display overall comparison
 ##
 ##END PIPELINE
-
-    
-
-
