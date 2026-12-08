@@ -1,4 +1,4 @@
-# 03 — Heart Disease Comorbidity Scoring (Doc2Vec)
+# 03 Heart Disease Comorbidity Scoring (Doc2Vec)
 
 *Neural Networks and Learning Systems, Fall 2023. Stage 3 of 3 in the
 [Doc2Vec & SNOMED CT journey](../README.md). With thanks to Dr. Igor Aizenberg
@@ -53,7 +53,17 @@ Precision = true positives / (true positives + false positives)
 Spatial cosine gave the best results, reaching **81% precision**: of the pairs
 it flagged, 81% were true parent–child relationships. The comparison code is
 not included in this repository.
+### Parent prediction (top 3)
 
+Given 3 child diseases, the model ranked its 3 most likely parents. An actual
+parent appeared in that list **67%** of the time.
+
+| Measure | Result |
+|---|---|
+| First-order parent–child precision (spatial cosine) | 81% |
+| True parent in top-3 ranked list, given 3 children | 67% |
+
+The parent-prediction code is not included in this repository.
 ## Data (not included)
 
 SNOMED CT is licensed; place the RF2 Snapshot files in `data/`. The filtered
